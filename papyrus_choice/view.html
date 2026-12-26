@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Papyrus Choice · Review</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;--bg:#101718;--sheet:#182123;--frame:#344244;--ink:#f0f4f1;--secondary:#b4c2be;--a:#5ef2cc;--b:#ffb161;--good:#d7ff84;--mono:Consolas,'SFMono-Regular',monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.48 'Segoe UI',Arial,sans-serif}
+main,body>header,footer{width:min(1432px,95%);margin:auto}
+body>header,header div,.between,.tools,.key,.row,.pair,.choices,.action,.controls{display:flex;align-items:center;gap:10px}
+body>header,.between{justify-content:space-between}
+body>header{padding:21px 0 16px;gap:18px;border-bottom:1px solid var(--frame)}
+body>header strong{font-size:22px;letter-spacing:-.04em}
+body>header svg{color:var(--a)}
+.tag,.chip,.eyebrow,.metric,output,.small,#ind{font:13px/1.4 var(--mono);font-variant-numeric:tabular-nums}.tag{color:var(--good);padding:4px 9px;border:1px solid #4d5e39;border-radius:6px}
+.eyebrow{color:var(--secondary);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+button,select,summary,label{font:inherit;cursor:pointer;color:inherit}button,select{padding:9px 13px;background:#243032;border:1px solid #3b4c4e;min-height:41px;border-radius:7px;line-height:1.3;font-weight:600}
+button:hover:not(:disabled),select:hover{border-color:var(--a);background-color:#2b3b3d}
+button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+p,h1,h2,h3,figure{margin:0}h1{font-size:clamp(20px,2.4vw,30px);line-height:1.2;letter-spacing:-.037em}h2{font-size:16px;letter-spacing:-.015em}
+small,.muted,.details,.help,footer{color:var(--secondary);font-size:14px}
+.tour{font-size:16px;margin:17px 0;padding:12px 16px;color:#d7efd7;border:1px solid #324e3d;border-radius:9px;background:#1b3027}
+.toolbar{padding:19px 0;display:flex;align-items:center;gap:18px;justify-content:space-between}
+.toolbar .muted{margin-top:5px}
+.pair{min-width:0}.pair select{appearance:none;padding-right:28px;background:#243032 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23cdded9' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 8px center/16px;width:clamp(146px,21vw,300px);min-width:0;font-size:14px}
+.layout{display:grid;grid-template-columns:1.02fr 1.25fr minmax(242px,.74fr);gap:14px;align-items:start}
+.panel{background:var(--sheet);border:1px solid var(--frame);border-radius:13px;min-width:0;padding:17px}
+.label{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:14px}
+.label output,.chip{border-radius:4px;padding:4px 7px;background:#263335;color:var(--secondary)}
+.view{background:#070c0d;border:1px solid #334142;border-radius:7px;overflow:hidden;position:relative}
+canvas{width:100%;height:auto;display:block}
+#cross{aspect-ratio:1;touch-action:pan-y}.dim{color:#93a8a2}
+#tick{height:28px;display:flex;align-items:center;justify-content:space-between;gap:6px;font:12px var(--mono)}
+input[type=range]{accent-color:var(--a);display:block;width:100%;margin:0;height:28px;cursor:ew-resize}
+input[type=checkbox]{accent-color:var(--a);height:17px;width:17px;margin:0}.uicheck{display:inline-flex;gap:7px;align-items:center;font-size:14px}
+.controls{justify-content:space-between;flex-wrap:wrap;margin-top:9px}
+.controls button,.tools button{font-size:14px;min-height:38px}
+.help{line-height:1.5;margin-top:13px}.caption{padding:0 4px;font-size:13px;color:var(--secondary);margin:8px 0 0}
+.key{margin-top:12px;gap:18px;flex-wrap:wrap;font-size:13px}.key span{display:flex;align-items:center;gap:7px}
+.mark{width:11px;height:11px;display:inline-block;border:2px solid currentColor}
+.mark.a{border-radius:50%}.mark.b{transform:rotate(45deg);width:9px;height:9px}.a,.choice-a{color:var(--a)}.b,.choice-b{color:var(--b)}
+.strip+.strip{margin-top:19px}.strip h3{margin:0 0 7px;font:13px var(--mono);color:var(--secondary)}
+.strip canvas{cursor:crosshair}.stats{margin-top:18px;border-top:1px solid var(--frame);display:grid;grid-template-columns:.9fr 1fr .9fr;gap:9px;padding-top:15px}
+.stat span{color:var(--secondary);display:block;font-size:13px}.stat output{display:block;font-size:18px;margin-top:4px}
+.decision h2{font-size:21px;line-height:1.28;letter-spacing:-.025em;margin:9px 0 7px}
+.choices{margin:16px 0;gap:8px;display:grid;grid-template-columns:1fr 1fr}
+.choices button{display:flex;gap:7px;align-items:center;justify-content:center;min-height:47px;padding:10px 6px}
+#keep,#skip{grid-column:1/-1;justify-content:flex-start;padding-inline:13px}
+#keep span,#skip span{margin-left:auto}
+kbd{color:#cbdbd6;font:12px var(--mono);display:inline-block;padding:3px 6px;border:1px solid #536360;border-radius:5px}
+.choices button[aria-pressed=true]{border-color:var(--good);background:#33402a;color:var(--good)}
+.choices .choice-a[aria-pressed=true]{background:var(--a);color:#0c302a;border-color:var(--a)}.choices .choice-b[aria-pressed=true]{background:var(--b);color:#3e240c;border-color:var(--b)}
+.choice-a kbd,.choice-b kbd{color:inherit;border-color:currentColor}
+fieldset{padding:0;border:none;margin:0}.strength{display:flex;margin:7px 0 9px;gap:6px}
+.strength button{flex:1;font-size:14px}.strength button[aria-pressed=true]{color:var(--ink);border-color:#b0c6c4}
+.status{margin-top:12px;padding-top:13px;border-top:1px solid var(--frame);font-weight:600;min-height:50px}
+.action{flex-wrap:wrap;gap:7px;margin-top:10px}.action button{flex:1 1 auto;font-size:14px;padding:9px}
+.primary,button.primary:not(:disabled):hover{color:#142611;background:var(--good);border-color:var(--good)}
+button.primary:not(:disabled):hover{background:#e7ffb2}
+.results{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:14px 0}
+.results p{font-size:14px;color:var(--secondary);margin-top:4px}
+.results .tools,.row{flex-wrap:wrap}.tools button:last-child{background:transparent}
+details{margin:14px 0}summary{font-weight:600}details p{margin-top:10px;max-width:91ch}
+footer{display:flex;gap:10px;justify-content:space-between;padding:12px 0 25px;font-size:13px}
+#message{color:var(--good);font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:1090px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.decision{grid-column:1/-1}.choices{grid-template-columns:repeat(4,1fr)}#skip,#keep{grid-column:auto}.strength{max-width:360px}.toolbar{flex-wrap:wrap}.panel{padding:14px}.action button{flex:none}}
+@media(max-width:695px){body>header{padding-top:14px;gap:7px;flex-wrap:wrap}body>header strong{font-size:19px}.layout{grid-template-columns:1fr;gap:11px}.toolbar{gap:12px;padding:16px 0}.pair{width:100%;gap:7px}.pair select{flex:1}.tour{margin:12px 0 2px;padding:12px 13px;font-size:14px}.choices{grid-template-columns:1fr 1fr}#skip,#keep{grid-column:1/-1}.tools{gap:6px}footer{flex-direction:column}.tag{font-size:11px}.stats{margin-top:12px}.action button{flex:1 1 auto}.panel{padding:13px}.stat output{font-size:16px}.key{font-size:13px;gap:12px}.results button{font-size:13px;padding:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+select:hover{background-color:#2b3b3d}.pair select:hover{background-color:#2b3b3d;background-size:16px}
+#pos,#location,.key,.strip h3,.stat span,.caption{font-size:14px}.panel .muted{font-size:15px}
+@media(max-width:390px){.pair button{min-width:43px;font-size:14px}.pair .tools{flex-wrap:wrap}.results button{font-size:14px}.key{gap:9px;font-size:13px}}
+</style></head><body>
+<header><div><svg width="34" height="32" viewBox="0 0 36 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 17C14 17 11 5 20 5S24 17 33 17"/><path stroke="#ffb161" d="M3 17C16 17 9 27 17 27S22 17 33 17"/></g><circle fill="#fff" cx="3" cy="17" r="2.8"/><circle fill="#fff" cx="33" cy="17" r="2.8"/></svg><strong>Papyrus Choice</strong></div><span id="kind" class="tag">Offline review</span></header>
+<main>
+<noscript><p>This offline review needs JavaScript enabled for the embedded plots.</p></noscript>
+<p id="tour" class="tour" hidden><b>Practice on a synthetic fork.</b> Two bright ridges split and rejoin. Choose A or B to see how one answer moves the trace. Defer if the evidence is ambiguous.</p>
+<div class="toolbar">
+<div><h1 id="name">Review a proposed trace</h1><p class="muted" id="subtitle">Two fixed endpoints · one question</p></div>
+<div class="pair" id="browse"><button id="prev" aria-label="Previous span">Prev</button><select id="list" aria-label="Spans by predicted effect"></select><button id="next" aria-label="Next span">Next</button></div></div>
+<div class="layout">
+<section class="panel">
+<div class="label"><h2>Cross-section</h2><output id="pos"></output></div>
+<figure><div class="view"><canvas width="720" height="720" id="cross" aria-label="Transverse intensity plane and the two sides at the question"></canvas></div>
+<figcaption id="tick"><span class="dim">Start</span><span id="location"></span><span class="dim">End</span></figcaption></figure>
+<input id="station" type="range" step="1" min="0" max="42" value="21" aria-label="Section along the endpoint chord">
+<div class="controls"><button id="ask">Question plane <kbd>Q</kbd></button><label class="uicheck"><input id="marks" type="checkbox" checked>Overlay</label></div>
+<p class="help">Scrub along the strand with ← and →. The divider appears only at the question. Blank pixels fall outside the volume.</p>
+</section>
+<section class="panel">
+<div class="label"><h2>Along the trace</h2><span class="eyebrow">Local view</span></div>
+<figure class="strip"><h3>Across the divider</h3><div class="view"><canvas width="960" height="344" id="u" aria-label="Curved intensity strip along the question normal"></canvas></div></figure>
+<figure class="strip"><h3>Parallel to the divider</h3><div class="view"><canvas width="960" height="344" id="v" aria-label="Curved intensity strip along the orthogonal direction"></canvas></div></figure>
+<div class="key"><span class="a"><i class="mark a"></i> A</span><span class="b"><i class="mark b"></i> B</span><span>┄ Original</span><span style="color:#d7ff84">━ Chosen</span></div>
+<p class="caption">Each strip samples ±12 voxels around the original path. Lines are projections. Select a position in either view to inspect that plane.</p>
+<div class="stats">
+<div class="stat"><span>Length</span><output id="length"></output></div>
+<div class="stat"><span>Separation</span><output id="sep"></output></div>
+<div class="stat"><span>Priority</span><output id="rank"></output></div>
+</div>
+<p class="help">Length and separation are in voxels. Priority estimates how much one answer may move a path. It cannot establish strand identity.</p>
+</section>
+<section class="panel decision">
+<span class="eyebrow" id="qLabel">One-bit review</span>
+<h2>Which side contains the strand?</h2>
+<p class="muted">Trace from both anchors to the question plane. Choose a side only if the continuation is clear.</p>
+<div class="choices" aria-label="Review decision">
+<button id="pickA" class="choice-a" aria-pressed="false"><i class="mark a"></i> Side A</button>
+<button id="pickB" class="choice-b" aria-pressed="false"><i class="mark b"></i> Side B</button>
+<button id="keep" aria-pressed="false">Keep original <span><kbd>C</kbd></span></button>
+<button id="skip" aria-pressed="false">Defer span <span><kbd>X</kbd></span></button>
+</div>
+<fieldset><legend class="eyebrow">Update strength</legend><div class="strength"><button id="soft" aria-pressed="true">Half</button><button id="firm" aria-pressed="false">Full</button></div></fieldset>
+<p class="muted" id="strengthText">Half blends the answer with the original proposal. The result may stay on the other side of the divider.</p>
+<p id="status" class="status" role="status"></p>
+<div class="action"><button class="primary" id="fiber" disabled>VC3D JSON</button><button id="csv" disabled>XYZ CSV</button><button id="nml" disabled>NML</button></div>
+<p class="help">Save a new overlay. Check it against the original 3D data before trusting it.</p>
+</section>
+</div>
+<div class="panel results">
+<div><h2 id="reviewed">Review progress</h2><p>Export decisions to resume later. Closing this tab clears unsaved changes.</p></div>
+<div class="tools"><button id="batch" class="primary">Save decisions</button><button id="resume">Load decisions</button><input id="load" type="file" accept=".json" hidden></div>
+<span id="message" role="status"></span>
+</div>
+<details class="panel"><summary>Reading the views and using exports</summary>
+<p>Each square is a plane normal to the straight chord. The two colored marks show conditional mean paths, given which side of the question plane the hidden strand crosses. They are hypotheses drawn from a distribution over possible paths. Neither is guaranteed to lie on a fiber. The white ring marks the original path before a decision. A green ring indicates the chosen output. Only the divider defines the answer.</p>
+<p>Use the slider to follow the same structure from both ends. The thin dotted vertical in a strip is the question plane. The solid vertical is the current cross-section. Horizontal distance follows the chord. The strips use different horizontal and vertical scales. Grayscale is windowed using percentiles 0.3 and 99.7 of the sampled span. Turn off Overlay to inspect the underlying samples.</p>
+<p>Keys A, B, C and X choose the two sides, the original estimate or deferral. Q returns to the question plane. Use ← and → to step across planes. If the endpoints seem unrelated or both sides look wrong, choose Defer. No curve will be exported for that span.</p>
+<p>Exports use global base-resolution XYZ indices, with the supplied origin already added. VC3D v4 geometry has two controls and a dense suggested line. It contains no native optimizer provenance. NML uses rounded integer voxels with a nominal unit scale and no server-specific dataset binding. CSV preserves subvoxel coordinates. Keep a separate copy of your original project. Importing a proposal never proves which sheet a fiber belongs to.</p>
+<p id="originNote">This document is self-contained. It sends no requests. The local review contains intensity samples, IDs and coordinates. Decisions contain no pixels. Keep all files subject to their source data terms.</p>
+</details>
+</main>
+<footer><span id="ver">Papyrus Choice</span><span>Experimental geometry · offline · AI-assisted implementation</span></footer>
+<script type="application/json" id="payload">@@PAYLOAD@@</script>
+<script>
+'use strict';
+(()=>{
+const root=JSON.parse(document.getElementById('payload').textContent);
+const $=id=>document.getElementById(id);
+const spans=root.cases, count=spans.length;
+const A='#5ef2cc',B='#ffb161',G='#d7ff84',W='#ffffff',D='#061014';
+let i=0, t=0, pixels, masks, model, n, middle, total, a, b, base;
+let choices=spans.map(()=>({side:'',weight:.5}));
+const mix=(a,b,w)=>a.map((k,j)=>k*(1-w)+w*b[j]);
+const decode=s=>Uint8Array.from(atob(s), c=>c.charCodeAt(0));
+const pressed=(id,yes)=>$(id).setAttribute('aria-pressed',String(yes));
+const put=(id,v)=>{$(id).textContent=v};
+const selected=()=>choices[i].side;
+const enabled=()=>['A','B','C'].includes(selected());
+const trace=(kind='rc')=>{
+ const s=choices[i];
+ const orig=model.points.C[kind];
+ if(s.side==='A'||s.side==='B')return orig.map((p,j)=>mix(p,model.points[s.side][kind][j],s.weight));
+ return orig
+};
+const mask=p=>(masks[p>>3]>>(p&7))&1;
+function sample(j,y,x){
+ const r=y+middle,c=x+middle;
+ if(!Number.isFinite(r+c)||r<0||c<0||r>n-1||c>n-1)return null;
+ const row=Math.min(n-2,Math.floor(r)),col=Math.min(n-2,Math.floor(c));
+ const idx=(j*n+row)*n+col,u=r-row,v=c-col;
+ const idxs=[idx,idx+1,idx+n,idx+n+1],weights=[(1-u)*(1-v),(1-u)*v,u*(1-v),u*v];
+ let val=0;
+ for(let k=0;k<4;k++){
+  if(weights[k]>1.e-8&&mask(idxs[k]))return null;
+  val+=pixels[idxs[k]]*weights[k]
+ }
+ return val
+}
+function raster(w,h,pixel){
+ const out=document.createElement('canvas');
+ out.width=w;out.height=h;
+ const ctx=out.getContext('2d'),buf=ctx.createImageData(w,h);
+ for(let r=0;r<h;r++)for(let c=0;c<w;c++){
+  const gray=pixel(r,c),k=(r*w+c)*4;
+  if(gray==null){buf.data[k]=2;buf.data[k+1]=8;buf.data[k+2]=9}
+  else buf.data[k]=buf.data[k+1]=buf.data[k+2]=gray;
+  buf.data[k+3]=255
+ }
+ ctx.putImageData(buf,0,0);
+ return out
+}
+function stroke(c,points,color,width=3,dash=[]){
+ c.beginPath();
+ points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));
+ c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([])
+}
+function mark(c,x,y,s,color,r=10){
+ c.beginPath();
+ if(s==='B'){c.moveTo(x,y-r);c.lineTo(x+r,y);c.lineTo(x,y+r);c.lineTo(x-r,y);c.closePath()}
+ else c.arc(x,y,r,0,Math.PI*2);
+ c.strokeStyle=D;c.lineWidth=9;c.stroke();
+ c.strokeStyle=color;c.lineWidth=4;c.stroke()
+}
+function badge(c,x,y,s,color){
+ c.save();c.translate(x,y);
+ c.fillStyle=D;c.fillRect(-23,-24,46,48);
+ c.strokeStyle=color;c.lineWidth=3;c.strokeRect(-23,-24,46,48);
+ c.textBaseline='middle';c.textAlign='center';
+ c.fillStyle=color;c.font='bold 33px Arial';c.fillText(s,0,1);c.restore()
+}
+function cross(chosen,overlay){
+ const c=$('cross').getContext('2d'),size=c.canvas.width,mid=size/2,px=size/n;
+ const img=raster(n,n,(r,q)=>{let k=(t*n+r)*n+q;return mask(k)?null:pixels[k]});
+ c.imageSmoothingEnabled=false;c.drawImage(img,0,0,size,size);
+ if(!overlay)return;
+ const [dy,dx]=a,k=model.threshold;
+ if(t===model.cut){
+  const convert=(normal,tan)=>[mid+px*(normal*dx+tan*dy),mid+px*(normal*dy-tan*dx)];
+  for(let sign of [-1,1]){
+   c.fillStyle=sign<0?'rgba(0,229,179,.11)':'rgba(255,151,65,.12)';
+   c.beginPath();
+   for(let [x,y] of [convert(k,-2*n),convert(k,2*n),convert(sign*n*2,2*n),convert(sign*n*2,-2*n)])c.lineTo(x,y);
+   c.closePath();c.fill()
+  }
+  const line=[convert(k,-2*n),convert(k,2*n)];
+  stroke(c,line,D,7);stroke(c,line,W,3,[12,9]);
+  for(const [sign,s,color] of [[-1,'A',A],[1,'B',B]]){
+   let [x,y]=convert(k+sign*n*.285,n*.13);
+   const cl=x=>Math.max(32,Math.min(size-32,x));
+   badge(c,cl(x),cl(y),s,color)
+  }
+ }
+ const coord=p=>[mid+px*p[1],mid+px*p[0]];
+ if(t>0&&t<total-1){
+  mark(c,...coord(model.points.A.rc[t]),'A',A,12);
+  mark(c,...coord(model.points.B.rc[t]),'B',B,14)
+ }
+ mark(c,...coord(chosen[t]),'C',enabled()?G:W,enabled()?22:8);
+}
+function stripImage(dir){
+ const s=97;
+ return raster(total,s,(r,j)=>{
+  const k=12-r*24/(s-1),[y,x]=model.points.C.rc[j];
+  return sample(j,y+dir[0]*k,x+dir[1]*k)
+ })
+}
+function strip(id,index,dir,chosen,overlay){
+ const c=$(id).getContext('2d'),{width:w,height:h}=c.canvas;
+ const dx=w/(total-1),dy=h/24;
+ c.imageSmoothingEnabled=true;
+ c.drawImage(base[index],-dx/2,-dy/8,w+dx,h+dy/4);
+ if(!overlay)return;
+ const project=(p,j)=>{
+  const o=model.points.C.rc[j];
+  return [j*dx,h/2-dy*((p[0]-o[0])*dir[0]+(p[1]-o[1])*dir[1])]
+ };
+ const at=(j,color,dash)=>{stroke(c,[[j*dx,0],[j*dx,h]],'#0c1515b0',6,dash);stroke(c,[[j*dx,0],[j*dx,h]],color,2.8,dash)};
+ at(model.cut,'#ffdfab',[12,10]);at(t,'#f8fffa',[]);
+ for(let [s,color] of [['A',A],['B',B],['C',W]]){
+  const pts=model.points[s].rc.map(project);
+  stroke(c,pts,'#031412bb',8,s==='C'?[12,10]:[]);
+  stroke(c,pts,color,s==='C'?3:4,s==='C'?[12,10]:[])
+ }
+ if(enabled()){
+  stroke(c,chosen.map(project),D,9);
+  stroke(c,chosen.map(project),G,4)
+ }
+ mark(c,...project(chosen[t],t),'C',enabled()?G:W,9)
+}
+function draw(){
+ const chosen=trace(),overlay=$('marks').checked;
+ cross(chosen,overlay);strip('u',0,a,chosen,overlay);strip('v',1,b,chosen,overlay);
+ put('pos',(t+1)+' / '+total);
+ put('location',t===model.cut?'Question plane':model.lengths[t].toFixed(1)+' vx');
+ $('station').value=t
+}
+function refresh(){
+ const {side,weight}=choices[i];
+ for(let [id,key] of [['pickA','A'],['pickB','B'],['keep','C'],['skip','X']])pressed(id,key===side);
+ pressed('firm',weight===1);pressed('soft',weight===.5);
+ put('strengthText',weight===1?'Full uses the conditional mean. This can amplify an incorrect answer.':'Half blends the answer with the original proposal. The result may stay on the other side of the divider.');
+ put('status',!side?'Choose before exporting.':side==='X'?'Deferred · no geometry':side==='C'?'Original trace':(weight===1?'Full':'Half')+' update · side '+side);
+ for(let id of ['fiber','csv','nml'])$(id).disabled=!enabled();
+ put('reviewed',choices.filter(x=>x.side!=='').length+' / '+count+' reviewed · '+choices.filter(x=>x.side==='X').length+' deferred');
+ for(let j=0;j<count;j++){
+  const m=spans[j],pick=choices[j].side;
+  $('list').options[j].text=(j+1)+' · '+m.id+'  '+(pick==='X'?'defer':pick||'—')
+ }
+ draw()
+}
+function show(j){
+ i=j;model=spans[j];t=model.cut;n=model.n;middle=(n-1)/2;total=model.lengths.length;
+ pixels=decode(model.pixels);masks=decode(model.mask);a=model.axis;b=[-a[1],a[0]];
+ base=[stripImage(a),stripImage(b)];
+ $('list').selectedIndex=i;$('prev').disabled=i===0;$('next').disabled=i===count-1;
+ $('station').max=total-1;
+ put('name',root.synthetic?'Trace the split':model.id+' · review');
+ put('subtitle',count===1?'Two fixed anchors · one binary question':'Span '+(i+1)+' of '+count+' · sorted by predicted effect');
+ put('qLabel','Question at section '+(model.cut+1));
+ put('length',model.lengths[total-1].toFixed(1));put('sep',model.gap.toFixed(1));
+ put('rank',model.priority.toFixed(2));
+ put('message','');refresh()
+}
+function move(j){t=Math.max(0,Math.min(total-1,Math.round(j)));draw()}
+function choose(side){
+ choices[i].side=side;
+ if(side==='A'||side==='B'){t=model.cut;$('marks').checked=true}
+ put('message','');refresh()
+}
+function strength(w){choices[i].weight=w;put('message','');refresh()}
+function save(name,data,type){
+ const blob=new Blob([data],{type});
+ const link=document.createElement('a');
+ const url=URL.createObjectURL(blob);
+ link.href=url;link.download=name;document.body.appendChild(link);
+ link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ put('message','Download requested · '+name)
+}
+function pathXYZ(){
+ const round=p=>p.map(x=>Number(x.toFixed(6)));
+ return trace('xyz').map(round)
+}
+function outKey(){
+ const {side,weight}=choices[i];
+ return 'proposal-'+model.id+'-'+side+(side==='C'?'':weight===.5?'-half':'-full')
+}
+function vc3d(){
+ if(!enabled())return;
+ const path=pathXYZ();
+ const fiber={type:'vc3d_fiber',version:4,generation:1,
+  line_points:path,
+  control_points:[{position:path[0]},{position:path[path.length-1]}],
+  papyrus_choice:{role:'proposal',version:root.version,choice:selected(),fraction:selected()==='C'?0:choices[i].weight,synthetic:root.synthetic}};
+ save(outKey()+'.json',JSON.stringify(fiber,null,2)+'\n','application/json')
+}
+function csv(){
+ if(!enabled())return;
+ const lines=pathXYZ().map(row=>row.join(','));
+ save(outKey()+'.csv',['x,y,z',...lines,''].join('\r\n'),'text/csv;charset=utf-8')
+}
+function nml(){
+ if(!enabled())return;
+ const path=pathXYZ().map(p=>p.map(Math.round)).filter((p,j,r)=>!j||p.some((x,k)=>x!==r[j-1][k]));
+ const nodes=path.map(([x,y,z],j)=>'<node id="'+(j+1)+'" radius="1.0" x="'+x+'" y="'+y+'" z="'+z+'" inVp="0" inMag="1" bitDepth="8" interpolation="false" time="0"/>');
+ const edges=path.slice(1).map((_,j)=>'<edge source="'+(j+1)+'" target="'+(j+2)+'"/>');
+ const xml=['<?xml version="1.0" encoding="UTF-8"?>','<things>','<parameters>',
+ '<experiment name="local-volume"/>','<scale x="1" y="1" z="1" unit="nanometer"/>','<offset x="0" y="0" z="0"/>','<time ms="0"/>','</parameters>',
+ '<thing id="1" color.r="0.29" color.g="0.9" color.b="0.65" color.a="1" name="'+outKey()+'">','<nodes>',...nodes,'</nodes>','<edges>',...edges,'</edges>','</thing>',
+ '<branchpoints/>','<comments/>','<groups/>','</things>',''].join('\n');
+ save(outKey()+'.nml',xml,'application/xml')
+}
+function saveBatch(){
+ const data={format:'papyrus-choice-1',batch:root.batch,decisions:choices.map((c,j)=>({id:spans[j].id,...c}))};
+ save('decisions-'+root.batch+'.json',JSON.stringify(data,null,2)+'\n','application/json')
+}
+async function readBatch(file){
+ if(!file)return;
+ try{
+  if(file.size>102400)throw new Error();
+  const d=JSON.parse(await file.text());
+  if(d.format!=='papyrus-choice-1'||d.batch!==root.batch||!Array.isArray(d.decisions)||d.decisions.length!==count)throw new Error();
+  const fresh=d.decisions.map((x,j)=>{
+   if(x.id!==spans[j].id||!['A','B','C','X',''].includes(x.side)||![.5,1].includes(x.weight))throw new Error();
+   return {side:x.side,weight:x.weight}
+  });
+  if(choices.some(c=>c.side!=='' )&&!window.confirm('Replace the current review decisions with this file?'))return;
+  choices=fresh;show(Math.max(0,choices.findIndex(c=>!c.side)));put('message','Loaded matching decisions.')
+ }catch{
+  put('message','Please choose a valid decisions file from this batch.')
+ }finally{$('load').value=''}
+}
+$('kind').textContent=root.synthetic?'Synthetic · offline':'Local volume · offline';
+$('tour').hidden=!root.synthetic;
+$('browse').hidden=count<2;
+put('ver','Papyrus Choice '+root.version+' · '+root.batch.slice(0,8));
+for(let j=0;j<count;j++)$('list').appendChild(document.createElement('option'));
+$('list').onchange=e=>show(e.target.selectedIndex);
+$('prev').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1);
+$('pickA').onclick=()=>choose('A');$('pickB').onclick=()=>choose('B');
+$('keep').onclick=()=>choose('C');$('skip').onclick=()=>choose('X');
+$('soft').onclick=()=>strength(.5);$('firm').onclick=()=>strength(1);
+$('station').oninput=e=>move(Number(e.target.value));
+$('marks').onchange=draw;$('ask').onclick=()=>move(model.cut);
+for(let k of ['u','v'])$(k).onclick=e=>{const r=e.currentTarget.getBoundingClientRect();move((total-1)*(e.clientX-r.left)/r.width)};
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented||e.target.tagName==='SELECT'||e.target.type==='file')return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();
+  move(t+(e.key==='ArrowRight'?1:-1));return
+ }
+ const c=e.key.toUpperCase();
+ if(['A','B','C','X'].includes(c)){e.preventDefault();choose(c)}
+ if(c==='Q')move(model.cut)
+});
+$('fiber').onclick=vc3d;$('csv').onclick=csv;$('nml').onclick=nml;
+$('batch').onclick=saveBatch;$('resume').onclick=()=>$('load').click();
+$('load').onchange=e=>readBatch(e.target.files[0]);
+show(0)
+})();
+</script>
+</body></html>

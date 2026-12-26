@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 968 566" width="968" height="566" role="img" aria-labelledby="title desc">
+<title id="title">Which spans should get one question?</title><desc id="desc">Mean reduction in distance per simulated answer on the three Scroll 5 blocks. Random, effect and separation are compared at a fixed 20 percent budget.</desc>
+<rect width="968" height="566" fill="#f7f7f2"/>
+<g font-family="Inter, Arial, Helvetica, sans-serif">
+<text x="36.00" y="38.00" font-size="14" text-anchor="start" fill="#007666" font-weight="700">PAPYRUS CHOICE   /   01     •     SCROLL 5</text>
+<text x="36.00" y="80.00" font-size="34" text-anchor="start" fill="#18292a" font-weight="700">Which spans should get one question?</text>
+<text x="36.00" y="112.00" font-size="18" text-anchor="start" fill="#496263" font-weight="400">1,127 simulated correct answers across 5,638 spans. Higher bars mean more error removed per answer.</text>
+<rect x="232.00" y="138.00" width="17.00" height="17.00" rx="2" fill="#7a8399"/>
+<text x="257.00" y="153.00" font-size="16" text-anchor="start" fill="#18292a" font-weight="600">Uniform subset</text>
+<rect x="460.00" y="138.00" width="17.00" height="17.00" rx="2" fill="#007666"/>
+<text x="485.00" y="153.00" font-size="16" text-anchor="start" fill="#18292a" font-weight="600">Predicted effect</text>
+<rect x="688.00" y="138.00" width="17.00" height="17.00" rx="2" fill="#ba4e20"/>
+<text x="713.00" y="153.00" font-size="16" text-anchor="start" fill="#18292a" font-weight="600">A/B separation</text>
+<path d="M232.0 173.0 L232.0 476.0" fill="none" stroke="#d6dfdc" stroke-width="1"/>
+<text x="232.00" y="497.00" font-size="15" text-anchor="middle" fill="#496263" font-weight="400">0.0</text>
+<path d="M393.0 173.0 L393.0 476.0" fill="none" stroke="#d6dfdc" stroke-width="1"/>
+<text x="393.00" y="497.00" font-size="15" text-anchor="middle" fill="#496263" font-weight="400">0.2</text>
+<path d="M554.0 173.0 L554.0 476.0" fill="none" stroke="#d6dfdc" stroke-width="1"/>
+<text x="554.00" y="497.00" font-size="15" text-anchor="middle" fill="#496263" font-weight="400">0.4</text>
+<path d="M715.0 173.0 L715.0 476.0" fill="none" stroke="#d6dfdc" stroke-width="1"/>
+<text x="715.00" y="497.00" font-size="15" text-anchor="middle" fill="#496263" font-weight="400">0.6</text>
+<path d="M876.0 173.0 L876.0 476.0" fill="none" stroke="#d6dfdc" stroke-width="1"/>
+<text x="876.00" y="497.00" font-size="15" text-anchor="middle" fill="#496263" font-weight="400">0.8</text>
+<text x="36.00" y="206.00" font-size="19" text-anchor="start" fill="#18292a" font-weight="700">s5-06494</text>
+<text x="36.00" y="229.00" font-size="14" text-anchor="start" fill="#496263" font-weight="400">333 / 1,666 reviewed</text>
+<rect x="232.00" y="184.00" width="241.80" height="13.00" rx="2" fill="#7a8399"/>
+<text x="480.80" y="196.00" font-size="14" text-anchor="start" fill="#18292a" font-weight="600">0.300</text>
+<rect x="232.00" y="202.00" width="414.62" height="13.00" rx="2" fill="#007666"/>
+<text x="653.62" y="214.00" font-size="14" text-anchor="start" fill="#18292a" font-weight="600">0.515</text>
+<rect x="232.00" y="220.00" width="484.23" height="13.00" rx="2" fill="#ba4e20"/>
+<text x="723.23" y="232.00" font-size="14" text-anchor="start" fill="#18292a" font-weight="600">0.602</text>
+<path d="M36.0 245.0 L932.0 245.0" fill="none" stroke="#d6dfdc" stroke-width="1"/>
+<text x="36.00" y="280.00" font-size="19" text-anchor="start" fill="#18292a" font-weight="700">s5-06994</text>
+<text x="36.00" y="303.00" font-size="14" text-anchor="start" fill="#496263" font-weight="400">458 / 2,291 reviewed</text>
+<rect x="232.00" y="258.00" width="298.82" height="13.00" rx="2" fill="#7a8399"/>
+<text x="537.82" y="270.00" font-size="14" text-anchor="start" fill="#18292a" font-weight="600">0.371</text>
+<rect x="232.00" y="276.00" width="520.05" height="13.00" rx="2" fill="#007666"/>
+<text x="759.05" y="288.00" font-size="14" text-anchor="start" fill="#18292a" font-weight="600">0.646</text>
+<rect x="232.00" y="294.00" width="553.25" height="13.00" rx="2" fill="#ba4e20"/>
+<text x="792.25" y="306.00" font-size="14" text-anchor="start" fill="#18292a" font-weight="600">0.687</text>
+<path d="M36.0 319.0 L932.0 319.0" fill="none" stroke="#d6dfdc" stroke-width="1"/>
+<text x="36.00" y="354.00" font-size="19" text-anchor="start" fill="#18292a" font-weight="700">s5-07994</text>
+<text x="36.00" y="377.00" font-size="14" text-anchor="start" fill="#496263" font-weight="400">336 / 1,681 reviewed</text>
+<rect x="232.00" y="332.00" width="276.69" height="13.00" rx="2" fill="#7a8399"/>
+<text x="515.69" y="344.00" font-size="14" text-anchor="start" fill="#18292a" font-weight="600">0.344</text>
+<rect x="232.00" y="350.00" width="490.55" height="13.00" rx="2" fill="#007666"/>
+<text x="729.55" y="362.00" font-size="14" text-anchor="start" fill="#18292a" font-weight="600">0.609</text>
+<rect x="232.00" y="368.00" width="465.33" height="13.00" rx="2" fill="#ba4e20"/>
+<text x="704.33" y="380.00" font-size="14" text-anchor="start" fill="#18292a" font-weight="600">0.578</text>
+<path d="M36.0 393.0 L932.0 393.0" fill="none" stroke="#d6dfdc" stroke-width="1"/>
+<text x="36.00" y="428.00" font-size="19" text-anchor="start" fill="#18292a" font-weight="700">Pooled</text>
+<text x="36.00" y="451.00" font-size="14" text-anchor="start" fill="#496263" font-weight="400">1,127 / 5,638 reviewed</text>
+<rect x="232.00" y="406.00" width="275.38" height="13.00" rx="2" fill="#7a8399"/>
+<text x="514.38" y="418.00" font-size="14" text-anchor="start" fill="#18292a" font-weight="600">0.342</text>
+<rect x="232.00" y="424.00" width="480.11" height="13.00" rx="2" fill="#007666"/>
+<text x="719.11" y="436.00" font-size="14" text-anchor="start" fill="#18292a" font-weight="600">0.596</text>
+<rect x="232.00" y="442.00" width="506.64" height="13.00" rx="2" fill="#ba4e20"/>
+<text x="745.64" y="454.00" font-size="14" text-anchor="start" fill="#18292a" font-weight="600">0.629</text>
+<text x="232.00" y="523.00" font-size="16" text-anchor="start" fill="#18292a" font-weight="600">Reduction in mean path error (voxels per answer)</text>
+<text x="36.00" y="551.00" font-size="14" text-anchor="start" fill="#496263" font-weight="400">Within each block, 20% of spans receive a full update. Uniform values are exact expectations. No human answers were measured.</text>
+</g></svg>

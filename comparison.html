@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Papyrus Choice · Local comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1300px,94%);color:#f7f3e6;background:#0c1416;font:16px/1.6 system-ui,sans-serif}
+header{padding:2em 0 .6em}strong{color:#fff}h1,h2,h3,p{margin:.25em 0}h1{font:normal clamp(30px,5vw,54px)/1.17 Georgia,serif}
+h2{font-size:21px}h3{font:600 16px system-ui;margin-bottom:6px}p{max-width:86ch;color:#c7d6d5}aside{background:#192629;border-radius:12px;padding:14px 18px;margin:1.2em 0}
+.k{color:#f4c073;font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.14em}main{margin-bottom:30px}
+section{border-top:1px solid #536062;padding:24px 0}.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+figure{min-width:0;margin:0}canvas{display:block;width:100%;margin:5px 0;background:#14191a;border-radius:4px}button,input{cursor:pointer}
+input[type=range]{accent-color:#63dec3;width:min(310px,100%)}button{padding:.6em 1em;background:#1c2e33;border:1px solid #597073;border-radius:6px;font:inherit;color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:14px 0}em{font-style:normal;font-weight:600;color:#70f8da}small{color:#b3c3c0}footer{padding:20px 0 50px}
+output{font-variant-numeric:tabular-nums}label{display:flex;gap:6px;align-items:center}.metrics{font-variant-numeric:tabular-nums}
+@media print{body{background:white;color:black}section{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}p,strong,em,.k,small,h3{color:#222!important}}
+</style></head>
+<body><header><div class="k">Papyrus Choice · Local research only</div>
+<h1>Where did the paths go?</h1><p id="intro"></p></header>
+<aside class="metrics" id="metrics"></aside>
+<p>Each row compares the same CT through different paths. Slide the plane to inspect the raw cross-sections. The white point is where the manual polyline first crosses the plane. The colored ring is the proposed point. The dashed line splits A from B at the question plane.</p>
+<p>Below each square are side views of displacement in the two transverse axes, in voxels. White dots are the original manual vertices. A vertical line marks the current plane. Scores use distance in 3D to the nearest point on each path. Smaller is better.</p>
+<main></main>
+<footer><small>Contains CT samples and reference labels. Keep this document on your device. Research data from Vesuvius Challenge, EduceLab-Scrolls and the fiber-skeletons collection. See the accompanying DATA.md for credits. The reference answer is simulated. It cannot establish strand identity.</small></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const doc=JSON.parse(document.getElementById('data').textContent), s=doc.summary;
+const names={flow:'Blended flow',auto:'Automatic',answer:'Reference bit',user:'Saved choice'};
+const colors={flow:'#ffb85e',auto:'#6dd6ff',answer:'#70f8b6',user:'#eba0fb'};
+const num=x=>x==null?'n/a':x.toFixed(3);
+const make=(parent,tag,text='')=>{const el=document.createElement(tag);el.textContent=text;parent.appendChild(el);return el};
+const summary=document.getElementById('metrics');
+document.getElementById('intro').textContent=doc.block+'  /  '+s.n+' local span(s). The reference bit uses one side of a split inferred from a hidden manual trace.';
+make(summary,'strong',Object.keys(s.means).map(k=>names[k]+' '+num(s.means[k])).join('   ·   ')+' voxels');
+if(s.human){
+ const m=s.human;
+ make(summary,'p',m.exports+' saved, including '+m.votes+' A/B votes. Agreement with the reference side on '+m.agree+' of those votes.');
+ make(summary,'p','Automatic on exported spans '+num(m.selected_auto)+' → saved choices '+num(m.selected_user)+' voxels. On all displayed spans, filling unanswered and deferred spans with the automatic path gives '+num(m.fallback)+' voxels.');
+}else make(summary,'p','Descriptive averages over the displayed examples only. A gain rank is the position in the distribution of observed benefits among the top fifth selected by the model.');
+const canvas=(el,w,h,label)=>{const c=make(el,'canvas');c.width=w;c.height=h;c.setAttribute('aria-label',label);return c.getContext('2d')};
+const lit=(c,p,col,w,dash=[])=>{
+ c.save();c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash);c.stroke();c.restore()
+};
+function dot(c,x,y,r,col,fill){
+ c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.lineWidth=fill?3:9;c.strokeStyle='#001116';c.stroke();
+ if(fill){c.fillStyle=col;c.fill()}else{c.strokeStyle=col;c.lineWidth=5;c.stroke()}
+}
+function actual(points,d){
+ const i=points.findIndex(a=>a[0]>=d);if(i===0)return points[0];if(i===-1)return points.at(-1);
+ const a=points[i-1],b=points[i],t=(d-a[0])/(b[0]-a[0]);return a.map((x,j)=>x+(b[j]-x)*t)
+}
+function drawSection(x){
+ const section=make(document.querySelector('main'),'section');
+ make(section,'div',x.label+'  /  Span '+x.index).className='k';
+ const label=x.review?('   ·   saved '+({A:'A',B:'B',C:'automatic',X:'deferred','':'unanswered'})[x.review.side]+
+    (['A','B'].includes(x.review.side)?(x.review.weight===1?' at full strength':' at half strength'):'')):'';
+ make(section,'h2','Reference side '+x.side+'   ·   margin '+num(x.margin)+' voxels'+label);
+ const change=x.loss.auto-x.loss.answer;
+ make(section,'p',(change>=0?'Reference bit reduces error by ':'Reference bit increases error by ')+num(Math.abs(change))+' voxels relative to automatic.');
+ const nav=make(section,'nav'),index=make(nav,'input');index.type='range';index.min=0;index.max=x.positions.length-1;index.value=x.station;
+ index.setAttribute('aria-label','Plane in span '+x.index);
+ const pos=make(nav,'output'),jump=make(nav,'button','Question plane'),lab=make(nav,'label'),flag=make(lab,'input');flag.type='checkbox';flag.checked=true;lab.append('Overlay');
+ const grid=make(section,'div');grid.className='grid';
+ const views=Object.keys(x.paths).map(k=>{
+  const f=make(grid,'figure'),t=make(f,'h3',names[k]+' · '+num(x.loss[k]));t.style.color=colors[k];
+  const top=canvas(f,540,540,names[k]+' cross-section');
+  const sub=[1,2].map(i=>canvas(f,540,192,names[k]+' transverse axis '+i));
+  return {top,sub,k}
+ });
+ const raw=Uint8Array.from(atob(x.pixels),a=>a.charCodeAt(0)),bad=Uint8Array.from(atob(x.mask),a=>a.charCodeAt(0)),n=x.n;
+ const bg=document.createElement('canvas');bg.width=bg.height=n;const ctx=bg.getContext('2d'),data=ctx.createImageData(n,n);
+ const end=x.positions.at(-1);
+ function render(){
+  const k=Number(index.value),d=x.positions[k],q=actual(x.reference,d);pos.textContent=(k+1)+' / '+x.positions.length;
+  for(let t=0;t<n*n;t++){
+   const i=k*n*n+t,miss=(bad[i>>3]>>(i&7))&1;
+   data.data.set(miss?[23,42,49,255]:[raw[i],raw[i],raw[i],255],t*4)
+  }
+  ctx.putImageData(data,0,0);
+  const v=y=>(.5+y/n)*540,ab=z=>[v(z[2]),v(z[1])],u=m=>18+m/end*504;
+  for(const view of views){
+   const c=view.top,path=x.paths[view.k],tint=colors[view.k];
+   c.imageSmoothingEnabled=false;c.drawImage(bg,0,0,540,540);
+   if(flag.checked){
+    if(k===x.station){
+     const [a,b]=x.axis,r=x.threshold,aa=[-n,n].map(z=>[v(r*b+z*a),v(r*a-z*b)]);
+     lit(c,aa,'#02151a',5);lit(c,aa,'white',2,[10,8]);
+     for(const mul of [-1,1]){c.fillStyle='#102024';const [x0,y0]=[v((r+mul*12)*b),v((r+mul*12)*a)];
+      c.fillRect(x0-18,y0-20,36,40);c.fillStyle='#fff';c.font='bold 26px system-ui';c.textAlign='center';c.fillText(mul<0?'A':'B',x0,y0+9)}
+    }
+    dot(c,...ab(path[k]),12,tint,false);dot(c,...ab(q),5,'#fff',true)
+   }
+   view.sub.forEach((ct,j)=>{
+    const z=j+1,max=Math.max(n/2,...x.reference.map(p=>Math.abs(p[z])+1)),v0=y=>96+86*y/max;
+    ct.fillStyle='#152024';ct.fillRect(0,0,540,192);
+    lit(ct,[[18,96],[522,96]],'#758682',2,[5,5]);lit(ct,[[u(d),0],[u(d),192]],'#afb8b9',2);
+    const pt=p=>[u(p[0]),v0(p[z])];
+    lit(ct,path.map(pt),tint,4);lit(ct,x.reference.map(pt),'#dee8e6',1.5,[4,6]);
+    for(const a of x.reference)dot(ct,...pt(a),4,'white',true);
+    dot(ct,...pt(path[k]),7,tint,false);ct.fillStyle='#bbcfce';ct.font='19px system-ui';ct.fillText((j?'v':'u')+'  ±'+max.toFixed(1),12,23);
+   })
+  }
+ }
+ index.oninput=flag.onchange=render;jump.onclick=()=>{index.value=x.station;render()};render()
+}
+doc.cases.forEach(drawSection)
+</script>
+</body></html>

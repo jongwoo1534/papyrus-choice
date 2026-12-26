@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 968 514" width="968" height="514" role="img" aria-labelledby="title desc">
+<title id="title">When an answer is wrong</title><desc id="desc">Expected error in voxels with increasing independent answer flips. Half updates are preferable to full updates at 20 and 30 percent flip probability in this simulation.</desc>
+<rect width="968" height="514" fill="#f7f7f2"/>
+<g font-family="Inter, Arial, Helvetica, sans-serif">
+<text x="36.00" y="38.00" font-size="14" text-anchor="start" fill="#007666" font-weight="700">PAPYRUS CHOICE   /   02     •     ERROR SENSITIVITY</text>
+<text x="36.00" y="80.00" font-size="33" text-anchor="start" fill="#18292a" font-weight="700">What if the reviewer picks the other side?</text>
+<text x="36.00" y="111.00" font-size="17" text-anchor="start" fill="#496263" font-weight="400">Every span receives a simulated answer. Each answer is independently flipped with the probability shown.</text>
+<text x="36.00" y="145.00" font-size="16" text-anchor="start" fill="#18292a" font-weight="600">Mean error in voxels, lower is better</text>
+<path d="M100.0 400.0 L678.0 400.0" fill="none" stroke="#d6dfdc" stroke-width="1"/>
+<text x="83.00" y="405.00" font-size="16" text-anchor="end" fill="#496263" font-weight="400">2.4</text>
+<path d="M100.0 350.0 L678.0 350.0" fill="none" stroke="#d6dfdc" stroke-width="1"/>
+<text x="83.00" y="355.00" font-size="16" text-anchor="end" fill="#496263" font-weight="400">2.5</text>
+<path d="M100.0 300.0 L678.0 300.0" fill="none" stroke="#d6dfdc" stroke-width="1"/>
+<text x="83.00" y="305.00" font-size="16" text-anchor="end" fill="#496263" font-weight="400">2.6</text>
+<path d="M100.0 250.0 L678.0 250.0" fill="none" stroke="#d6dfdc" stroke-width="1"/>
+<text x="83.00" y="255.00" font-size="16" text-anchor="end" fill="#496263" font-weight="400">2.7</text>
+<path d="M100.0 200.0 L678.0 200.0" fill="none" stroke="#d6dfdc" stroke-width="1"/>
+<text x="83.00" y="205.00" font-size="16" text-anchor="end" fill="#496263" font-weight="400">2.8</text>
+<path d="M124.0 185.0 L124.0 410.0" fill="none" stroke="#d6dfdc" stroke-width="1"/>
+<text x="124.00" y="434.00" font-size="17" text-anchor="middle" fill="#18292a" font-weight="600">0%</text>
+<path d="M295.0 185.0 L295.0 410.0" fill="none" stroke="#d6dfdc" stroke-width="1"/>
+<text x="295.00" y="434.00" font-size="17" text-anchor="middle" fill="#18292a" font-weight="600">10%</text>
+<path d="M466.0 185.0 L466.0 410.0" fill="none" stroke="#d6dfdc" stroke-width="1"/>
+<text x="466.00" y="434.00" font-size="17" text-anchor="middle" fill="#18292a" font-weight="600">20%</text>
+<path d="M637.0 185.0 L637.0 410.0" fill="none" stroke="#d6dfdc" stroke-width="1"/>
+<text x="637.00" y="434.00" font-size="17" text-anchor="middle" fill="#18292a" font-weight="600">30%</text>
+<path d="M100.0 219.6 L678.0 219.6" fill="none" stroke="#7a8399" stroke-width="3"/>
+<text x="731.00" y="208.00" font-size="18" text-anchor="start" fill="#29476a" font-weight="700">Automatic</text>
+<text x="731.00" y="232.00" font-size="15" text-anchor="start" fill="#496263" font-weight="400">2.761 at every rate</text>
+<path d="M124.0 390.6 L295.0 329.9" fill="none" stroke="#ba4e20" stroke-width="4"/>
+<path d="M295.0 329.9 L466.0 269.3" fill="none" stroke="#ba4e20" stroke-width="4"/>
+<path d="M466.0 269.3 L637.0 208.7" fill="none" stroke="#ba4e20" stroke-width="4"/>
+<rect x="118.00" y="384.59" width="12.00" height="12.00" rx="2" fill="#ba4e20"/>
+<text x="85.00" y="374.59" font-size="15" text-anchor="middle" fill="#ba4e20" font-weight="700">2.419</text>
+<rect x="289.00" y="323.95" width="12.00" height="12.00" rx="2" fill="#ba4e20"/>
+<text x="290.00" y="356.95" font-size="15" text-anchor="middle" fill="#ba4e20" font-weight="700">2.540</text>
+<rect x="460.00" y="263.31" width="12.00" height="12.00" rx="2" fill="#ba4e20"/>
+<text x="466.00" y="256.31" font-size="15" text-anchor="middle" fill="#ba4e20" font-weight="700">2.661</text>
+<rect x="631.00" y="202.67" width="12.00" height="12.00" rx="2" fill="#ba4e20"/>
+<text x="632.00" y="192.67" font-size="15" text-anchor="middle" fill="#ba4e20" font-weight="700">2.783</text>
+<text x="731.00" y="287.00" font-size="18" text-anchor="start" fill="#ba4e20" font-weight="700">Full update</text>
+<text x="731.00" y="310.00" font-size="15" text-anchor="start" fill="#496263" font-weight="400">2.661 at 20%</text>
+<path d="M124.0 348.8 L295.0 316.6" fill="none" stroke="#007666" stroke-width="4"/>
+<path d="M295.0 316.6 L466.0 284.5" fill="none" stroke="#007666" stroke-width="4"/>
+<path d="M466.0 284.5 L637.0 252.3" fill="none" stroke="#007666" stroke-width="4"/>
+<rect x="118.00" y="342.75" width="12.00" height="12.00" rx="2" fill="#007666"/>
+<text x="124.00" y="335.75" font-size="15" text-anchor="middle" fill="#007666" font-weight="700">2.502</text>
+<rect x="289.00" y="310.62" width="12.00" height="12.00" rx="2" fill="#007666"/>
+<text x="295.00" y="303.62" font-size="15" text-anchor="middle" fill="#007666" font-weight="700">2.567</text>
+<rect x="460.00" y="278.48" width="12.00" height="12.00" rx="2" fill="#007666"/>
+<text x="466.00" y="311.48" font-size="15" text-anchor="middle" fill="#007666" font-weight="700">2.631</text>
+<rect x="631.00" y="246.35" width="12.00" height="12.00" rx="2" fill="#007666"/>
+<text x="637.00" y="279.35" font-size="15" text-anchor="middle" fill="#007666" font-weight="700">2.695</text>
+<text x="731.00" y="354.00" font-size="18" text-anchor="start" fill="#007666" font-weight="700">Half update</text>
+<text x="731.00" y="377.00" font-size="15" text-anchor="start" fill="#496263" font-weight="400">2.631 at 20%</text>
+<text x="36.00" y="475.00" font-size="17" text-anchor="start" fill="#18292a" font-weight="600">Independent flip probability</text>
+<text x="36.00" y="499.00" font-size="14" text-anchor="start" fill="#496263" font-weight="400">Exact mixture of correct and opposite choices across 5,638 spans. Real mistakes may cluster in harder cases.</text>
+</g></svg>

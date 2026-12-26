@@ -1,0 +1,5 @@
+-r requirements.txt
+zarr==2.18.3
+numcodecs==0.13.1
+asciitree==0.3.3
+fasteners==0.19
